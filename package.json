@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-chatfrom",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Ask your ChatFrom AI chatbots, add pages, texts and Q&As to their knowledge, and read their conversations from n8n.",
 	"license": "MIT",
 	"homepage": "https://chatfrom.io",
@@ -47,9 +47,9 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "*",
-		"eslint": "9.32.0",
-		"prettier": "3.6.2",
+		"@n8n/node-cli": "0.55.3",
+		"eslint": "10.15.0",
+		"prettier": "3.10.0",
 		"typescript": "5.9.2"
 	},
 	"peerDependencies": {

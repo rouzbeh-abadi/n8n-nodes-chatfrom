@@ -37,12 +37,12 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 **Conversation**
 
-- **Get**: one conversation, message by message, picked from the chatbot's recent ones or given by its ID.
+- **Get**: one conversation, message by message, picked from the chatbot's recent ones or given by its ID. Each message's `role` is `visitor` (the customer, or you in a conversation started to try the chatbot, from the node's Ask or the dashboard, whose `channel` is `playground`), `chatbot`, or `team` for a reply you wrote from ChatFrom's dashboard, which carries `not_sent: true` when it could not be sent.
 - **Get Many**: a chatbot's conversations from every channel, newest first, with filters for those it could not answer, those rated down and those passed to a person. **Return All** gives every one, and otherwise **Limit** says how many of the newest, from the last 7 days unless you set **Days**. The node reads them 500 at a time.
 
 **Usage**
 
-- **Get**: the credits used this month against your plan's allowance, and when it starts again.
+- **Get**: the credits used against your plan's allowance, and when it starts again (`resets` is null on Hobby, whose credits are given once).
 
 The node also works as a tool for n8n's AI Agent.
 
@@ -57,11 +57,11 @@ The key acts as you. In this node it reads your chatbots' settings, knowledge an
 
 ## Compatibility
 
-Made with `@n8n/node-cli` 0.53. Tested with n8n 1.123, 2.0, 2.24 and 2.44.
+Made with `@n8n/node-cli` 0.55. Tested with n8n 1.123, 2.0, 2.24 and 2.44.
 
 ## Usage
 
-- **Credits.** Asking a chatbot and adding knowledge use your plan's monthly credits, as they do in ChatFrom. A page added again that has not changed costs nothing.
+- **Credits.** Asking a chatbot and adding knowledge use your plan's credits, as they do in ChatFrom. A page added again that has not changed costs nothing.
 - **Asking as the owner.** Ask answers as you trying the chatbot out, so it works on a draft too. To go on with the same conversation, put the `conversation_id` of the last answer in **Options**, **Conversation ID**. Use one an earlier Ask gave, not a visitor's conversation from Get Many: your question would be added to it as if the visitor wrote it. When an answer carries a `question` (a step of the chatbot's workflow waiting for input), send the reply as the message, with that question's `thread_id` as **Thread ID** and the same Conversation ID.
 - **Pages.** Add Pages takes one address or several, each on its own line or after a comma or semicolon and a space, up to 60 per item. A comma inside an address keeps it whole, and an expression may give a list of addresses instead. It gives back one item per page, in the order given, with `ok`, the `doc_id` of each page stored (which Remove takes), and, for a page that could not be added, the `error`. An entry that is not a web address, such as a word split from a sentence, an e-mail address or a price, comes back as not added without being sent to ChatFrom; an item with no web address at all stops with an error, as an empty one does. A JSON list of addresses, as an AI agent may give, is read as one too, and a link as Slack or Markdown writes it gives its address. A list's numbers and bullets are left out. A page behind a sign-in cannot be added, because ChatFrom reads it from the open web.
 - **Limits.** ChatFrom limits how fast each plan may ask and add: 20 answers and 30 additions a minute on Hobby, 60 of each on Pro and 120 on Business, where one addition may hold up to 60 pages. Every account may also index up to 60 sources a minute and read 600 pages an hour, and one key may make 120 calls a minute in all. When ChatFrom refuses before doing anything and says to wait a minute or less (a limit reached, or a moment it could not sign in as you), the node waits and sends that item once more. Stopping the run ends the wait. For a large batch, put the node in a **Loop Over Items** with a **Wait** node rather than turning on **Retry On Fail**: Retry On Fail runs every item again, so questions already answered are asked, and counted, a second time.
@@ -84,5 +84,7 @@ Made with `@n8n/node-cli` 0.53. Tested with n8n 1.123, 2.0, 2.24 and 2.44.
 
 ## Version history
 
+- **0.2.2**: Conversation, Get names your replies from ChatFrom's dashboard `team` rather than `chatbot`, and marks one that could not be sent.
+- **0.2.1**: Conversation, Get Many reads every conversation with Return All, 500 at a time, and gives `last_message_at`.
 - **0.2.0**: calls ChatFrom's REST API rather than its MCP server, with the same operations, fields and output.
 - **0.1.0**: the first version, with the operations above.

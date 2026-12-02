@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Conversation, Get names a reply you wrote from ChatFrom's dashboard `team`, not `chatbot`, and a reply that could not be sent carries `not_sent: true`.
+
 ## 0.2.1
 
 - Conversation, Get Many has **Return All**, and its **Limit** has no ceiling: the node reads the conversations from ChatFrom 500 at a time, each page after the last conversation of the one before, until it has them all or as many as the Limit says. Before, it gave the newest 50 at most.

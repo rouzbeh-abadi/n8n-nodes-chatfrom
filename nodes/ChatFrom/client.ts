@@ -627,7 +627,11 @@ const conversation = (c: Record<string, unknown>) =>
 		updated_at: c.updated_at,
 	});
 
-/** A conversation as Get gives it, message by message, each named for who wrote it: an agent reads a "user" message as its own user's words. */
+/**
+ * A conversation as Get gives it, message by message, each named for who wrote it: an agent reads a "user" message as
+ * its own user's words. The owner's own replies from ChatFrom's dashboard are the team's ("agent" in ChatFrom), not the
+ * chatbot's, and one that could not be sent says so, as ChatFrom's MCP tool gives them.
+ */
 const thread = (found: unknown) => {
 	if (!isObject(found) || !isObject(found.conversation)) throw new ChatFromError(UNREADABLE);
 	const c = found.conversation;
@@ -637,7 +641,8 @@ const thread = (found: unknown) => {
 		channel: c.channel,
 		handed_off: c.handed_off,
 		messages: objects(found.messages).map((m) => ({
-			role: m.role === 'user' ? 'visitor' : 'chatbot',
+			role: m.role === 'user' ? 'visitor' : m.role === 'agent' ? 'team' : 'chatbot',
+			...(m.role === 'agent' && m.delivery === 'failed' ? { not_sent: true } : {}),
 			content: m.content,
 			sources: sources(m.sources),
 			rating: m.rating,

@@ -140,7 +140,7 @@ export const properties: INodeProperties[] = [
 		required: true,
 		default: '',
 		description:
-			"What to ask, as a visitor would. The answer uses the account's monthly credits, as any answer does.",
+			"What to ask, as a visitor would. The answer uses the account's credits, as any answer does.",
 		displayOptions: { show: { resource: ['chatbot'], operation: ['ask'] } },
 	},
 	{
@@ -356,7 +356,7 @@ export const properties: INodeProperties[] = [
 				name: 'Get',
 				value: 'get',
 				description:
-					"Get the credits used this month against the plan's allowance, and when it starts again",
+					"Get the credits used against the plan's allowance, and when it starts again (never, on Hobby)",
 				action: 'Get account usage',
 			},
 		],
