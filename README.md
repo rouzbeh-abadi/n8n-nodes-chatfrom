@@ -84,6 +84,7 @@ Made with `@n8n/node-cli` 0.55. Tested with n8n 1.123, 2.0, 2.24 and 2.44.
 
 ## Version history
 
+- **0.2.3**: a source that is a page with a query, or a very long address, is named by its title.
 - **0.2.2**: Conversation, Get names your replies from ChatFrom's dashboard `team` rather than `chatbot`, and marks one that could not be sent.
 - **0.2.1**: Conversation, Get Many reads every conversation with Return All, 500 at a time, and gives `last_message_at`.
 - **0.2.0**: calls ChatFrom's REST API rather than its MCP server, with the same operations, fields and output.

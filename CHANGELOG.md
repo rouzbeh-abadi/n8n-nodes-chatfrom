@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- A source that is a page with a query, or a very long address, is named by its title (`name`), since ChatFrom stores such a page under an id ending in `~` and a hash.
+
 ## 0.2.2
 
 - Conversation, Get names a reply you wrote from ChatFrom's dashboard `team`, not `chatbot`, and a reply that could not be sent carries `not_sent: true`.

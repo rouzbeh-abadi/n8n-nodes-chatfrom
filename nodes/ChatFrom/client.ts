@@ -537,13 +537,17 @@ const text = (v: unknown) => (typeof v === 'string' ? v : '');
 
 /**
  * What a source an answer used is called, as ChatFrom calls it (sourceName in
- * its libs/engine/types.ts): a page by its address, a document by its name.
+ * its libs/engine/types.ts): a page by its address, a document by its name. A
+ * page whose id ends in `~` and a hash, for its query or a long address, is
+ * named by its title, or else by what its id holds of its address.
  */
 const sourceName = (s: Record<string, unknown>): string => {
 	const source = text(s.source);
-	if (!/^(gdoc|notion|text|qa):/.test(source)) return source;
+	const page = /^web:(.+)~[0-9a-f]{16}$/.exec(source);
+	if (!page && !/^(gdoc|notion|text|qa):/.test(source)) return source;
 	const named = text(s.filename).replace(/\.md$/i, '').trim();
 	if (named) return named;
+	if (page) return page[1];
 	const heading = text(s.heading).split(' > ')[0]?.trim();
 	if (source.startsWith('gdoc:')) return heading || 'Google Doc';
 	if (source.startsWith('notion:')) return heading || 'Notion page';
